@@ -41,8 +41,13 @@
 <div class="source-credit">Bron: Natura 2000 gebiedendatabase</div>
 
 <script>
-const bounds = [[51.955437, 5.583063], [52.480910, 6.108251]];
-const map = L.map('map', { zoomControl: true }).fitBounds(bounds);
+// Rounded to a clean 1km grid in RD New (EPSG:28992): 168000,440000 - 205000,500000
+const maxExtent = [[51.946196, 5.576291], [52.487561, 6.123296]];
+const map = L.map('map', {
+  zoomControl: true,
+  maxBounds: maxExtent,
+  maxBoundsViscosity: 1.0
+}).fitBounds(maxExtent);
 
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 18,
